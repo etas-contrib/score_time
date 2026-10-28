@@ -106,6 +106,10 @@ TEST_F(RecorderFileTest, IsEnabled_ReturnsTrue)
 
 TEST_F(RecorderFileTest, NewFile_ContainsCsvHeader)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_slave__diagnostics");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty("Description", "Recorder writes a CSV header to a newly created diagnostics file.");
     {
         auto r = MakeRecorder();
     }  // destructor closes file
@@ -118,6 +122,10 @@ TEST_F(RecorderFileTest, NewFile_ContainsCsvHeader)
 
 TEST_F(RecorderFileTest, Record_WritesOneDataLine)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_slave__diagnostics");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty("Description", "Recorder writes one CSV data line per recorded diagnostics event.");
     auto r = MakeRecorder();
 
     RecordEntry e{};
@@ -158,6 +166,10 @@ TEST_F(RecorderFileTest, Record_MultipleEntries_AllFlushedToFile)
 
 TEST_F(RecorderFileTest, Record_FieldsWrittenCorrectly)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_slave__diagnostics");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty("Description", "Recorder writes all event fields to the CSV diagnostics file.");
     {
         auto r = MakeRecorder();
         RecordEntry e{};

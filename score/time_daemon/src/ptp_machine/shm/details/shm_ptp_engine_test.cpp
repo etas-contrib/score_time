@@ -202,6 +202,10 @@ TEST_F(ShmPTPEngineTest, Deinitialize_WhenNotInitialized_ReturnsTrue)
 
 TEST_F(ShmPTPEngineTest, Deinitialize_AfterInitialize_ReturnsTrue)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_daemon__shutdown");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty("Description", "ShmPTPEngine releases its IPC resources on deinitialization.");
     ASSERT_TRUE(pub_.Open(name_));
     ASSERT_TRUE(engine_->Initialize());
     EXPECT_TRUE(engine_->Deinitialize());
@@ -284,6 +288,12 @@ TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_PublisherGoneThenReturns_Recovers)
 
 TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_NotInitializedThenPublisherAppears_Connects)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_daemon__start_order_indep");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty(
+        "Description",
+        "Engine connects to the time data source once it appears after the engine was started without it.");
     PtpTimeInfo info{};
     EXPECT_FALSE(engine_->ReadPTPSnapshot(info));
     ASSERT_TRUE(pub_.Open(name_));
@@ -293,6 +303,11 @@ TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_NotInitializedThenPublisherAppears_Conn
 
 TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_CopiesTimeAndStatusCorrectly)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_daemon__time_sync_reception");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty(
+        "Description", "ShmPTPEngine maps published shared-memory time and status fields into PtpTimeInfo.");
     ASSERT_TRUE(pub_.Open(name_));
     const score::ts::GptpIpcData src = MakeTestIpcData();
     pub_.Publish(src);
@@ -323,6 +338,11 @@ TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_MapsLocalTimeToReferenceClockTimePoint)
 
 TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_CopiesSyncFupDataCorrectly)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_daemon__time_sync_reception");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty("Description",
+                                    "ShmPTPEngine maps published Sync/FollowUp raw data fields into PtpTimeInfo.");
     ASSERT_TRUE(pub_.Open(name_));
     const score::ts::GptpIpcData src = MakeTestIpcData();
     pub_.Publish(src);
@@ -340,6 +360,11 @@ TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_CopiesSyncFupDataCorrectly)
 
 TEST_F(ShmPTPEngineTest, ReadPTPSnapshot_CopiesPDelayDataCorrectly)
 {
+    ::testing::Test::RecordProperty("PartiallyVerifies", "comp_req__time_daemon__time_sync_reception");
+    ::testing::Test::RecordProperty("TestType", "requirements-based");
+    ::testing::Test::RecordProperty("DerivationTechnique", "requirements-analysis");
+    ::testing::Test::RecordProperty("Description",
+                                    "ShmPTPEngine maps published PDelay raw data fields into PtpTimeInfo.");
     ASSERT_TRUE(pub_.Open(name_));
     const score::ts::GptpIpcData src = MakeTestIpcData();
     pub_.Publish(src);
